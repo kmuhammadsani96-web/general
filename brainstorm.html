@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS | Stay & Explore</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    :root {
+      --primary: #6c63ff;
+      --secondary: #36d1dc;
+      --dark: #1a1a2e;
+      --light: #f8f9fa;
+      --accent: #ff6b8b;
+      --gray: #8a8d93;
+      --transition: all 0.4s ease;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: var(--light);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated background particles */
+    #particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 5%;
+      backdrop-filter: blur(10px);
+      background: rgba(26, 26, 46, 0.7);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    nav a {
+      color: var(--light);
+      text-decoration: none;
+      margin-left: 2rem;
+      font-weight: 500;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    nav a:hover {
+      color: var(--secondary);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 5rem 2rem 3rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, #ff6b8b, #36d1dc, #6c63ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientShift 4s infinite alternate;
+    }
+
+    @keyframes gradientShift {
+      0% {
+        filter: hue-rotate(0deg);
+      }
+
+      100% {
+        filter: hue-rotate(360deg);
+      }
+    }
+
+    .tagline {
+      font-size: 1.3rem;
+      color: var(--gray);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    /* Interactive Card */
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      padding: 2rem 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 1.5rem;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: var(--primary);
+      box-shadow: 0 15px 30px rgba(108, 99, 255, 0.3);
+    }
+
+    .card h3 {
+      color: var(--secondary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Progress bar */
+    .progress-container {
+      margin: 2rem auto;
+      width: 80%;
+      max-width: 600px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 30%;
+      background: linear-gradient(to right, var(--accent), var(--primary));
+      border-radius: 10px;
+      transition: width 1s ease;
+    }
+
+    /* Chat widget */
+    .chat-box {
+      max-height: 200px;
+      overflow-y: auto;
+      margin-top: 1rem;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .chat-message {
+      margin-bottom: 0.8rem;
+      padding: 0.5rem 0.8rem;
+      border-radius: 15px;
+      max-width: 80%;
+    }
+
+    .bot {
+      background: rgba(54, 209, 220, 0.3);
+      align-self: flex-start;
+    }
+
+    .user {
+      background: rgba(108, 99, 255, 0.3);
+      align-self: flex-end;
+      margin-left: auto;
+    }
+
+    /* Poll */
+    .poll-option {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .poll-option:hover {
+      background: rgba(108, 99, 255, 0.2);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--gray);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      margin-top: 3rem;
+    }
+
+    /* Exit intent overlay */
+    .exit-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.5s, visibility 0.5s;
+    }
+
+    .exit-modal {
+      background: linear-gradient(145deg, #1a1a2e, #16213e);
+      padding: 3rem;
+      border-radius: 25px;
+      text-align: center;
+      max-width: 500px;
+      border: 1px solid var(--primary);
+      transform: scale(0.9);
+      transition: transform 0.5s;
+    }
+
+    .exit-modal.show {
+      transform: scale(1);
+    }
+
+    .exit-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .btn {
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      margin: 0.5rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: white;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--secondary);
+      border: 2px solid var(--secondary);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+
+      nav a {
+        margin-left: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Animated particles background -->
+  <canvas id="particles"></canvas>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">NEXUS</div>
+    <nav>
+      <a href="#"><i class="fas fa-home"></i> Home</a>
+      <a href="#"><i class="fas fa-compass"></i> Explore</a>
+      <a href="#"><i class="fas fa-gem"></i> Rewards</a>
+      <a href="#"><i class="fas fa-cog"></i> Settings</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1 id="greeting">Welcome, Explorer</h1>
+    <p class="tagline">You've entered a space designed to keep you inspired, engaged, and curious. Every interaction
+      brings a new discovery.</p>
+    <button class="btn btn-primary" id="startJourney">
+      <i class="fas fa-play"></i> Begin Your Journey
+    </button>
+  </section>
+
+  <!-- Progress -->
+  <div class="progress-container">
+    <div class="progress-label">
+      <span>Your Exploration Progress</span>
+      <span id="progressPercent">30%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Dashboard -->
+  <div class="dashboard">
+    <!-- Card 1: Live Poll -->
+    <div class="card">
+      <h3><i class="fas fa-poll"></i> Quick Poll</h3>
+      <p>What would make you stay longer on a website?</p>
+      <div class="poll-option" data-vote="interactive">Interactive Content <span class="vote-count">42</span></div>
+      <div class="poll-option" data-vote="design">Beautiful Design <span class="vote-count">38</span></div>
+      <div class="poll-option" data-vote="rewards">Rewards & Games <span class="vote-count">29</span></div>
+      <div class="poll-option" data-vote="personal">Personalized Experience <span class="vote-count">51</span></div>
+    </div>
+
+    <!-- Card 2: AI Chat Simulator -->
+    <div class="card">
+      <h3><i class="fas fa-robot"></i> Live Assistant</h3>
+      <p>Ask me anything — try "What's new?"</p>
+      <div class="chat-box" id="chatBox">
+        <div class="chat-message bot">Hello! I'm your Nexus guide. How can I make your visit memorable today?</div>
+      </div>
+      <input type="text" id="chatInput" placeholder="Type a message..."
+        style="width:100%; padding:0.8rem; margin-top:1rem; border-radius:10px; border:none; background:rgba(255,255,255,0.1); color:white;">
+    </div>
+
+    <!-- Card 3: Rewards -->
+    <div class="card">
+      <h3><i class="fas fa-trophy"></i> Your Rewards</h3>
+      <p>Complete tasks to unlock badges:</p>
+      <div style="display:flex; gap:1rem; margin-top:1rem;">
+        <div
+          style="background:gold; color:black; width:50px; height:50px; border-radius:50%; display:grid; place-items:center;">
+          <i class="fas fa-star"></i></div>
+        <div
+          style="background:silver; color:black; width:50px; height:50px; border-radius:50%; display:grid; place-items:center;">
+          <i class="fas fa-gem"></i></div>
+        <div
+          style="background:#cd7f32; color:black; width:50px; height:50px; border-radius:50%; display:grid; place-items:center;">
+          <i class="fas fa-lock"></i></div>
+      </div>
+      <button class="btn btn-outline" style="margin-top:1rem; width:100%;">View All Badges</button>
+    </div>
+  </div>
+
+  <!-- Ambient Sound Toggle -->
+  <div style="text-align:center; margin:2rem;">
+    <button class="btn btn-outline" id="soundToggle">
+      <i class="fas fa-volume-up"></i> Enable Ambient Sounds
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>This is a concept page — part of the "Never-Leave Experience". Scroll endlessly for surprises.</p>
+    <p style="margin-top:0.5rem; font-size:0.9rem;">© Nexus Lab | Designed to captivate</p>
+  </footer>
+
+  <!-- Exit Intent Overlay -->
+  <div class="exit-overlay" id="exitOverlay">
+    <div class="exit-modal" id="exitModal">
+      <h2><i class="fas fa-heart"></i> Wait! Don't Go Yet!</h2>
+      <p style="margin:1rem 0;">We've prepared a free digital gift — a curated wallpaper pack — just for you.</p>
+      <p style="margin-bottom:2rem;">Enter your email to claim it and continue exploring later.</p>
+      <input type="email" placeholder="your.email@example.com"
+        style="width:100%; padding:1rem; border-radius:10px; border:none; margin-bottom:1rem; background:rgba(255,255,255,0.1); color:white;">
+      <div>
+        <button class="btn btn-primary" id="claimGift">Claim My Gift</button>
+        <button class="btn btn-outline" id="stayLonger">I'll Stay Longer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== PARTICLE BACKGROUND =====
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+    const particleCount = 80;
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 3 + 1;
+        this.speedX = Math.random() * 1 - 0.5;
+        this.speedY = Math.random() * 1 - 0.5;
+        this.color = `hsl(${Math.random() * 60 + 180}, 70%, 60%)`;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x > canvas.width) this.x = 0;
+        if (this.x < 0) this.x = canvas.width;
+        if (this.y > canvas.height) this.y = 0;
+        if (this.y < 0) this.y = canvas.height;
+      }
+      draw() {
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      particles = [];
+      for (let i = 0; i < particleCount; i++) {
+        particles.push(new Particle());
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let p of particles) {
+        p.update();
+        p.draw();
+      }
+      requestAnimationFrame(animateParticles);
+    }
+
+    window.addEventListener('resize', function () {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      initParticles();
+    });
+
+    // ===== PERSONALIZED GREETING =====
+    const greetings = [
+      "Welcome, Digital Pioneer",
+      "Hello, Curious Mind",
+      "Greetings, Visionary",
+      "Welcome, Explorer"
+    ];
+    document.getElementById('greeting').textContent = greetings[Math.floor(Math.random() * greetings.length)];
+
+    // ===== PROGRESS BAR =====
+    let progress = 30;
+    const progressFill = document.getElementById('progressFill');
+    const progressPercent = document.getElementById('progressPercent');
+
+    function increaseProgress() {
+      if (progress < 100) {
+        progress += Math.floor(Math.random() * 10) + 1;
+        if (progress > 100) progress = 100;
+        progressFill.style.width = progress + '%';
+        progressPercent.textContent = progress + '%';
+      }
+    }
+
+    // Increase progress on interaction
+    document.getElementById('startJourney').addEventListener('click', increaseProgress);
+    document.querySelectorAll('.poll-option').forEach(opt => {
+      opt.addEventListener('click', function () {
+        if (!this.classList.contains('voted')) {
+          this.classList.add('voted');
+          const countEl = this.querySelector('.vote-count');
+          countEl.textContent = parseInt(countEl.textContent) + 1;
+          increaseProgress();
+        }
+      });
+    });
+
+    // ===== CHAT SIMULATION =====
+    const chatBox = document.getElementById('chatBox');
+    const chatInput = document.getElementById('chatInput');
+
+    const botResponses = [
+      "Great question! I’d suggest exploring the rewards section for hidden gems.",
+      "Did you know this page has interactive particles? Move your cursor around!",
+      "I’m glad you’re here. Want a tip? Click on the progress bar to boost your exploration.",
+      "The design adapts to your interactions. Try resizing the window!",
+      "This site is built to keep you engaged. What’s your favorite feature so far?"
+    ];
+
+    chatInput.addEventListener('keypress', function (e) {
+      if (e.key === 'Enter' && this.value.trim() !== '') {
+        // Add user message
+        const userMsg = document.createElement('div');
+        userMsg.className = 'chat-message user';
+        userMsg.textContent = this.value;
+        chatBox.appendChild(userMsg);
+
+        // Bot response after delay
+        setTimeout(() => {
+          const botMsg = document.createElement('div');
+          botMsg.className = 'chat-message bot';
+          botMsg.textContent = botResponses[Math.floor(Math.random() * botResponses.length)];
+          chatBox.appendChild(botMsg);
+          chatBox.scrollTop = chatBox.scrollHeight;
+        }, 600);
+
+        this.value = '';
+        increaseProgress();
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+    });
+
+    // ===== EXIT INTENT OVERLAY =====
+    const exitOverlay = document.getElementById('exitOverlay');
+    const exitModal = document.getElementById('exitModal');
+
+    document.addEventListener('mouseleave', function (e) {
+      if (e.clientY <= 0) {
+        setTimeout(() => {
+          exitOverlay.classList.add('active');
+          setTimeout(() => exitModal.classList.add('show'), 50);
+        }, 300);
+      }
+    });
+
+    document.getElementById('stayLonger').addEventListener('click', function () {
+      exitOverlay.classList.remove('active');
+      exitModal.classList.remove('show');
+      increaseProgress();
+    });
+
+    document.getElementById('claimGift').addEventListener('click', function () {
+      const emailInput = document.querySelector('#exitModal input[type="email"]');
+      if (emailInput.value.includes('@')) {
+        alert(`Thank you! Your gift will be sent to ${emailInput.value}. Keep exploring!`);
+        exitOverlay.classList.remove('active');
+        exitModal.classList.remove('show');
+      } else {
+        alert('Please enter a valid email address.');
+      }
+    });
+
+    // ===== SOUND TOGGLE (Placeholder) =====
+    document.getElementById('soundToggle').addEventListener('click', function () {
+      const icon = this.querySelector('i');
+      if (icon.classList.contains('fa-volume-up')) {
+        icon.classList.replace('fa-volume-up', 'fa-volume-mute');
+        this.innerHTML = '<i class="fas fa-volume-mute"></i> Ambient Sounds Off';
+      } else {
+        icon.classList.replace('fa-volume-mute', 'fa-volume-up');
+        this.innerHTML = '<i class="fas fa-volume-up"></i> Ambient Sounds On';
+      }
+      increaseProgress();
+    });
+
+    // ===== INIT =====
+    initParticles();
+    animateParticles();
+
+    // Animate cards on load
+    gsap.from('.card', {
+      duration: 1,
+      y: 50,
+      opacity: 0,
+      stagger: 0.2,
+      ease: 'power3.out'
+    });
+  </script>
+</body>
+
+</html>
